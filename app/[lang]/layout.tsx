@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Instrument_Serif } from "next/font/google";
 import { notFound } from "next/navigation";
 import { DICT, LOCALES, isLocale } from "@/content/site";
+import WhatsAppFab from "@/components/site/WhatsAppFab";
 import "../globals.css";
 
 const archivo = Archivo({
@@ -19,10 +20,8 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
-// Endereço público: variável explícita, senão o domínio de produção que a Vercel injeta no build.
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3210");
+// Endereço público oficial. NEXT_PUBLIC_SITE_URL permite sobrescrever (ex.: testes de outro domínio).
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://moraissec.com.br";
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -73,7 +72,10 @@ export default async function LocaleLayout({
   if (!isLocale(lang)) notFound();
   return (
     <html lang={lang === "pt" ? "pt-BR" : "en"} className={`${archivo.variable} ${serif.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <WhatsAppFab t={DICT[lang]} />
+      </body>
     </html>
   );
 }

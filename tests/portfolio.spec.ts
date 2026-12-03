@@ -168,6 +168,18 @@ test.describe("layout responsivo", () => {
 });
 
 test.describe("interação", () => {
+  test("o WhatsApp aparece no botão fixo e no contato, com mensagem pronta", async ({ page }) => {
+    for (const lang of ["pt", "en"] as const) {
+      await page.goto(`/${lang}/`);
+      const fab = page.locator(".wa-fab");
+      await expect(fab).toBeVisible();
+      await expect(fab).toHaveAttribute("href", /^https:\/\/wa\.me\/5511944859442\?text=.+/);
+      await expect(page.locator(".contact-cta")).toHaveAttribute("href", /^https:\/\/wa\.me\/5511944859442\?text=.+/);
+    }
+    await page.goto("/pt/cases/audit/");
+    await expect(page.locator(".wa-fab")).toBeVisible();
+  });
+
   test("a galeria abre projetos pelo teclado", async ({ page }) => {
     await page.goto("/pt/");
     const triggers = page.locator(".panel-trigger");

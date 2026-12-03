@@ -14,7 +14,12 @@ export const LINKS = {
   pentestLabs: "https://github.com/JoaoMorais-stack/pentest-labs",
   linkedin: "https://www.linkedin.com/in/joaomorais-infosec/",
   email: "vitor.infosec@gmail.com",
+  whatsapp: "https://wa.me/5511944859442",
+  whatsappDisplay: "+55 11 94485-9442",
 } as const;
+
+/** Link do WhatsApp com a primeira mensagem já escrita no idioma da página. */
+export const whatsappHref = (text: string) => `${LINKS.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export type Project = {
   slug: string;
@@ -211,6 +216,10 @@ export type Dictionary = {
     email: string;
     linkedin: string;
     github: string;
+    whatsapp: string;
+    whatsappCta: string;
+    whatsappMessage: string;
+    whatsappFab: string;
   };
   footer: string;
   skip: string;
@@ -337,10 +346,14 @@ export const DICT: Record<Locale, Dictionary> = {
     },
     contact: {
       heading: "Contato",
-      body: "Estou disponível para projetos de desenvolvimento e automação e para vagas em segurança ofensiva. O jeito mais rápido de falar comigo é por e-mail ou pelo LinkedIn.",
+      body: "Estou disponível para projetos de desenvolvimento e automação e para vagas em segurança ofensiva. O jeito mais rápido de falar comigo é pelo WhatsApp.",
       email: "E-mail",
       linkedin: "LinkedIn",
       github: "GitHub",
+      whatsapp: "WhatsApp",
+      whatsappCta: "Conversar no WhatsApp",
+      whatsappMessage: "Olá, João! Vi seu portfólio e quero conversar sobre um projeto.",
+      whatsappFab: "Falar comigo no WhatsApp",
     },
     footer: "João Morais",
     skip: "Pular para o conteúdo",
@@ -465,10 +478,14 @@ export const DICT: Record<Locale, Dictionary> = {
     },
     contact: {
       heading: "Contact",
-      body: "I'm available for development and automation projects and for offensive security roles. The fastest way to reach me is email or LinkedIn.",
+      body: "I'm available for development and automation projects and for offensive security roles. The fastest way to reach me is WhatsApp.",
       email: "Email",
       linkedin: "LinkedIn",
       github: "GitHub",
+      whatsapp: "WhatsApp",
+      whatsappCta: "Chat on WhatsApp",
+      whatsappMessage: "Hi João! I saw your portfolio and would like to talk about a project.",
+      whatsappFab: "Message me on WhatsApp",
     },
     footer: "João Morais",
     skip: "Skip to content",

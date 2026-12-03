@@ -1,4 +1,4 @@
-import { LINKS, type Dictionary } from "@/content/site";
+import { LINKS, whatsappHref, type Dictionary } from "@/content/site";
 
 export function About({ t }: { t: Dictionary }) {
   return (
@@ -34,7 +34,16 @@ export function Contact({ t }: { t: Dictionary }) {
         {t.contact.heading}
       </h2>
       <p className="contact-body">{t.contact.body}</p>
+      <a className="btn btn-primary contact-cta" href={whatsappHref(t.contact.whatsappMessage)} target="_blank" rel="noopener noreferrer">
+        <span>{t.contact.whatsappCta}</span>
+      </a>
       <ul className="contact-links">
+        <li>
+          <a href={whatsappHref(t.contact.whatsappMessage)} target="_blank" rel="noopener noreferrer">
+            <span className="contact-label">{t.contact.whatsapp}</span>
+            <span className="contact-value">{LINKS.whatsappDisplay}</span>
+          </a>
+        </li>
         <li>
           <a href={`mailto:${LINKS.email}`}>
             <span className="contact-label">{t.contact.email}</span>

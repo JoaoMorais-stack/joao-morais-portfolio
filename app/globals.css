@@ -244,7 +244,8 @@ a {
 .hud {
   position: absolute;
   right: var(--gutter);
-  bottom: clamp(20px, 5svh, 48px);
+  /* acima do botão fixo de WhatsApp (48 px + margem) */
+  bottom: clamp(88px, 11svh, 108px);
   max-width: 19rem;
   text-align: right;
   color: var(--ivory-dim);
@@ -1344,6 +1345,78 @@ main {
   font-size: 0.95rem;
 }
 
+.contact-cta {
+  align-self: flex-start;
+  margin: 0 0 36px;
+}
+
+/* WhatsApp fixo: pílula discreta, verde só no ícone, para não brigar com a identidade */
+.wa-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px 0 14px;
+  border: 1px solid rgba(236, 230, 218, 0.22);
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ivory);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.wa-fab svg {
+  color: #25d366;
+  flex: 0 0 auto;
+}
+
+.wa-fab:hover {
+  border-color: rgba(37, 211, 102, 0.6);
+  transform: translateY(-2px);
+}
+
+.wa-fab:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .wa-fab {
+    padding: 0;
+    width: 52px;
+    min-height: 52px;
+    justify-content: center;
+  }
+
+  .wa-fab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-fab {
+    transition: none;
+  }
+
+  .wa-fab:hover {
+    transform: none;
+  }
+}
+
 .site-footer {
   position: relative;
   z-index: 1;
@@ -1903,6 +1976,11 @@ main {
 
   .hero-ctas .btn {
     flex: 1 1 0;
+  }
+
+  /* reserva o canto do botão fixo de WhatsApp na mesma linha dos botões */
+  .hero-ctas {
+    padding-right: 64px;
   }
 
   .hero-scroll {
