@@ -1,0 +1,14 @@
+// Publicação no Cloudflare Workers (arquivos estáticos), em moraissec.com.br.
+// O build (`npm run build`) gera o site estático em ./out; o deploy só envia essa pasta.
+// Cabeçalhos de segurança e cache ficam em public/_headers (copiado para ./out).
+{
+  "name": "moraissec",
+  "compatibility_date": "2026-11-25",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}
