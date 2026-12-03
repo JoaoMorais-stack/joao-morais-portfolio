@@ -3,6 +3,9 @@ import { defineConfig } from "@playwright/test";
 // Testa o build estático servido localmente (npm run build antes)
 // ou um endereço publicado: BASE_URL=https://... npx playwright test
 const remote = process.env.BASE_URL;
+// Opcional, após troca de DNS com cache local antigo:
+// HOST_RESOLVER_RULES="MAP moraissec.com.br 104.21.78.151" (regra do Chrome --host-resolver-rules)
+const resolverRules = process.env.HOST_RESOLVER_RULES;
 
 export default defineConfig({
   testDir: "tests",
@@ -13,7 +16,14 @@ export default defineConfig({
   use: {
     baseURL: remote ?? "http://127.0.0.1:3210",
     channel: "chrome",
-    launchOptions: { args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] },
+    launchOptions: {
+      args: [
+        "--use-angle=d3d11",
+        "--enable-gpu",
+        "--ignore-gpu-blocklist",
+        ...(resolverRules ? [`--host-resolver-rules=${resolverRules}`] : []),
+      ],
+    },
   },
   webServer: remote
     ? undefined
