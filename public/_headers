@@ -1,4 +1,4 @@
-# Cabeçalhos do Cloudflare Pages (produção em moraissec.com.br).
+# Cabeçalhos dos arquivos estáticos no Cloudflare Workers (produção em moraissec.com.br).
 # Mesma política de segurança que o site usava na Vercel, sem as exceções do painel da Vercel.
 # Exceção única: Cloudflare Web Analytics (sem cookies), injetado automaticamente pela Cloudflare.
 /*

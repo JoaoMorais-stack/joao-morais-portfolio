@@ -3,7 +3,7 @@
 Site pessoal de João Morais, desenvolvedor de software e pentester em formação (São Paulo, Brasil).
 Bilíngue (português e inglês), com uma cena 3D no início que mostra como eu construo e testo um sistema.
 
-**No ar:** https://joao-morais-portfolio-ecru.vercel.app
+**No ar:** https://moraissec.com.br
 
 ## O que tem aqui
 

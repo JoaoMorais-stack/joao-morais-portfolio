@@ -109,3 +109,11 @@ cases sanitizados de projetos privados (com autorização), limpeza da documenta
 - 35/35 testes do portfólio (inclui axe em /en/cases/audit/).
 - Publicado em produção em 2026-11-22 (main = 17cca06). 35/35 testes contra a URL de produção; /pt e /en do case 200; imagens conferidas por hash; inspeção visual 1440 e 375 sem erros nem estouro.
 - 2026-11-22: o João confirmou que os textos pessoais estão corretos (certificações eJPT "em preparação" e OSCP "objetivo a longo prazo"; menção ao hospital em "Sobre"). Pendência encerrada.
+
+## 2026-12-03 — Domínio moraissec.com.br na Cloudflare (em produção)
+- Hospedagem: Cloudflare Workers com arquivos estáticos (plano gratuito, uso comercial permitido, requisições a assets sem cobrança). O Pages aparece como "fluxo legado" no painel; Vercel Hobby descartada por proibir uso comercial; Netlify descartada pelo teto de 300 créditos/mês.
+- Domínio comprado pelo João na Hostinger. Zona criada na conta Cloudflare do João (plano Free); nameservers trocados na Hostinger para darwin/elle.ns.cloudflare.com (confirmado no RDAP do Registro.br). O domínio estava só estacionado (sem e-mail).
+- Projeto Worker `moraissec` ligado ao GitHub (Workers Builds): build `npm run build`, deploy `npx wrangler deploy`, `wrangler.jsonc` servindo `./out` com 404.html e barra final. Deploy automático verificado: push → site atualizado em ~2 min. Previews por branch ligados.
+- Domínios: moraissec.com.br e www.moraissec.com.br no Worker; regra 301 www → raiz; "Sempre usar HTTPS" ligado. Endereço provisório: moraissec.vitormorais3222.workers.dev.
+- Site: botão fixo de WhatsApp (wa.me/5511944859442, mensagem pronta PT/EN) e CTA no contato; canonical/OG em https://moraissec.com.br; `public/_headers` com a CSP (exceção: Cloudflare Web Analytics, injetado automaticamente).
+- Verificado em produção: 36/36 testes Playwright (`HOST_RESOLVER_RULES` usado porque o DNS do roteador local ainda tinha o IP antigo em cache), rotas PT/EN e cases 200, 404 correto, cabeçalhos de segurança e cache, inspeção visual 1440 e 390 sem erros.
