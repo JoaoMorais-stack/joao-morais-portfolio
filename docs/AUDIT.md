@@ -11,7 +11,7 @@ Todos os commits são de João Morais; nenhum é fork.
 
 | Repositório | Stack | Executou? | Testes | Captura | Observação |
 |---|---|---|---|---|---|
-| ebinex-platform | Node.js 20+, JS, Canvas, node:test | Sim, `node server.js` → 127.0.0.1:4173 | 11/11 ok (`npm test`) | desktop + mobile | Simulação fictícia de paper trading. Console do app mostra 13–14 erros no navegador (não investigado; não afeta a captura). |
+| paper-trading-lab | Node.js 20+, JS, Canvas, node:test | Sim, `node server.js` → 127.0.0.1:4173 | 11/11 ok (`npm test`) | desktop + mobile | Simulação fictícia de paper trading. Console do app mostra 13–14 erros no navegador (não investigado; não afeta a captura). |
 | clinical-nutrition-automation-demo | Python, SQLite, HTTP local | Sim, `run_demo.py` → 8765, clicado "Run demonstration" | 6/6 ok | desktop + mobile | Versão sanitizada de automação hospitalar real. Dados sintéticos. |
 | workforce-management-demo | Python, SQLite, API JSON | Sim, porta 5000 | 7/7 ok | desktop + mobile | Dados fictícios. |
 | shift-schedule-generator | Python, SQLite | Sim, porta 5100 | 8/8 ok | desktop + mobile | Interface em português; registros fictícios. |

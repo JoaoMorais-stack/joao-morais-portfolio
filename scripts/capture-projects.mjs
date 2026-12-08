@@ -19,7 +19,7 @@ const clickIfPresent = async (page, selector) => {
 };
 
 const APPS = {
-  ebinex: { url: "http://127.0.0.1:4173/" },
+  "paper-trading-lab": { url: "http://127.0.0.1:4173/" },
   clinical: { url: "http://127.0.0.1:8765/", prepare: (p) => clickIfPresent(p, "button:has-text('Run demonstration')") },
   student: {
     url: "http://127.0.0.1:8766/",

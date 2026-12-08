@@ -52,7 +52,7 @@ test.describe("conteúdo e SEO", () => {
 });
 
 test.describe("páginas de case", () => {
-  const slugs = ["ebinex", "clinical", "workforce", "shift", "student", "leadfinder", "audit"];
+  const slugs = ["paper-trading-lab", "clinical", "workforce", "shift", "student", "leadfinder", "audit"];
   for (const lang of ["pt", "en"] as const) {
     test(`os 7 cases em /${lang}/ abrem sem erro e sem rolagem lateral no celular`, async ({ page }) => {
       const errors = collectErrors(page);
@@ -72,8 +72,8 @@ test.describe("páginas de case", () => {
   test("a vitrine leva ao case e o case volta para os projetos", async ({ page }) => {
     await page.goto("/pt/");
     await page.locator(".featured").getByRole("link", { name: "Ver o case" }).click();
-    await expect(page).toHaveURL(/\/pt\/cases\/ebinex\/$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Ebinex" })).toBeVisible();
+    await expect(page).toHaveURL(/\/pt\/cases\/paper-trading-lab\/$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Paper Trading Lab" })).toBeVisible();
     await page.getByRole("link", { name: "Próximo projeto" }).click();
     await expect(page).toHaveURL(/\/pt\/cases\/clinical\/$/);
     await page.getByRole("link", { name: "Voltar aos projetos" }).click();

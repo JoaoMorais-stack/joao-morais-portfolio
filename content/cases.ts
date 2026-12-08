@@ -20,7 +20,7 @@ export type CaseStudy = {
 
 export const CASES: CaseStudy[] = [
   {
-    slug: "ebinex",
+    slug: "paper-trading-lab",
     tests: 11,
     run: "node server.js",
     status: { pt: "Demonstração funcional, versão 1.0.0", en: "Working demo, version 1.0.0" },

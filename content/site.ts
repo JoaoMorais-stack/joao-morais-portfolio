@@ -36,10 +36,10 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: "ebinex",
-    name: "Ebinex",
-    repo: "https://github.com/JoaoMorais-stack/ebinex-platform",
-    shot: "ebinex",
+    slug: "paper-trading-lab",
+    name: "Paper Trading Lab",
+    repo: "https://github.com/JoaoMorais-stack/paper-trading-lab",
+    shot: "paper-trading-lab",
     stack: ["Node.js", "JavaScript", "Canvas", "node:test"],
     kind: { pt: "Aplicação full stack", en: "Full-stack application" },
     summary: {

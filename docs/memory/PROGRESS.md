@@ -120,3 +120,9 @@ cases sanitizados de projetos privados (com autorização), limpeza da documenta
 
 ## 2026-12-08 — main atualizada
 - A pedido do João, a `main` avançou (fast-forward) até `feat/cloudflare-domain`, que é o site em produção em moraissec.com.br. Sem merge, sem conflito, sem troca de ramo local.
+
+## 2026-12-08 — Ebinex virou Paper Trading Lab
+- Motivo: Ebinex é o nome de uma corretora real; num portfólio público isso parece uso da marca. Pedido do João.
+- Repositório `ebinex-platform` renomeado para `paper-trading-lab` (o GitHub redireciona o endereço antigo); app, README, título e marca ("Paper Lab") trocados; 11/11 testes e CI verdes.
+- Portfólio: case em `/pt|en/cases/paper-trading-lab/`, 301 dos endereços antigos em `public/_redirects`, capturas refeitas com `scripts/capture-projects.mjs paper-trading-lab` + `npm run media`, imagens antigas removidas. 36/36 testes locais.
+- Clone local do app agora em `_audit/paper-trading-lab`.

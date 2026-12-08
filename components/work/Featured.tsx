@@ -26,8 +26,8 @@ export default function Featured({ project, t, lang }: { project: Project; t: Di
               decoding="async"
               alt={
                 lang === "pt"
-                  ? "Painel do Ebinex com patrimônio simulado, gráfico de trajetória da carteira e alocação por ativo fictício."
-                  : "Ebinex dashboard with simulated equity, portfolio trajectory chart and allocation by fictional asset."
+                  ? "Painel do Paper Trading Lab com patrimônio simulado, gráfico de trajetória da carteira e alocação por ativo fictício."
+                  : "Paper Trading Lab dashboard with simulated equity, portfolio trajectory chart and allocation by fictional asset."
               }
             />
           </figure>
@@ -40,7 +40,7 @@ export default function Featured({ project, t, lang }: { project: Project; t: Di
               height={1125}
               loading="lazy"
               decoding="async"
-              alt={lang === "pt" ? "O mesmo painel do Ebinex na largura de um celular." : "The same Ebinex dashboard at phone width."}
+              alt={lang === "pt" ? "O mesmo painel do Paper Trading Lab na largura de um celular." : "The same Paper Trading Lab dashboard at phone width."}
             />
           </figure>
         </div>
