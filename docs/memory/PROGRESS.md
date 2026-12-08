@@ -117,3 +117,6 @@ cases sanitizados de projetos privados (com autorização), limpeza da documenta
 - Domínios: moraissec.com.br e www.moraissec.com.br no Worker; regra 301 www → raiz; "Sempre usar HTTPS" ligado. Endereço provisório: moraissec.vitormorais3222.workers.dev.
 - Site: botão fixo de WhatsApp (wa.me/5511944859442, mensagem pronta PT/EN) e CTA no contato; canonical/OG em https://moraissec.com.br; `public/_headers` com a CSP (exceção: Cloudflare Web Analytics, injetado automaticamente).
 - Verificado em produção: 36/36 testes Playwright (`HOST_RESOLVER_RULES` usado porque o DNS do roteador local ainda tinha o IP antigo em cache), rotas PT/EN e cases 200, 404 correto, cabeçalhos de segurança e cache, inspeção visual 1440 e 390 sem erros.
+
+## 2026-12-08 — main atualizada
+- A pedido do João, a `main` avançou (fast-forward) até `feat/cloudflare-domain`, que é o site em produção em moraissec.com.br. Sem merge, sem conflito, sem troca de ramo local.
