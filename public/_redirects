@@ -3,3 +3,9 @@
 /en/cases/ebinex/ /en/cases/paper-trading-lab/ 301
 /pt/cases/ebinex /pt/cases/paper-trading-lab/ 301
 /en/cases/ebinex /en/cases/paper-trading-lab/ 301
+
+# Endereço curto da política de privacidade (citado nos apps da Meta e do Google).
+/privacidade /pt/privacidade/ 301
+/privacidade/ /pt/privacidade/ 301
+/privacy /en/privacidade/ 301
+/privacy/ /en/privacidade/ 301

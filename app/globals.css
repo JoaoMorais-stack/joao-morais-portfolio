@@ -1427,6 +1427,36 @@ main {
 
 .site-footer p {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+/* área de toque de 44 px sem mexer na altura do rodapé */
+.footer-link {
+  color: inherit;
+  text-underline-offset: 3px;
+  padding-block: 12px;
+  margin-block: -12px;
+}
+
+.footer-link:hover {
+  color: var(--ivory);
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--photon);
+  outline-offset: 3px;
+}
+
+/* Política de privacidade: parágrafos corridos dentro das seções de case */
+.privacy-text {
+  margin: 0 0 14px;
+  max-width: 62ch;
+}
+
+.privacy-text:last-child {
+  margin-bottom: 0;
 }
 
 /* --------------------------------------------------------------------------

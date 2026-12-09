@@ -1,6 +1,7 @@
 import type { Dictionary, Locale, Project } from "@/content/site";
 import { CASE_UI, type CaseStudy } from "@/content/cases";
 import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
 
 type Props = { t: Dictionary; lang: Locale; project: Project; study: CaseStudy; next: Project };
 
@@ -168,11 +169,7 @@ export default function CasePage({ t, lang, project, study, next }: Props) {
           <span className="case-next-name">{next.name}</span>
         </a>
       </main>
-      <footer className="site-footer">
-        <p>
-          © {new Date().getFullYear()} {t.footer}
-        </p>
-      </footer>
+      <SiteFooter t={t} lang={lang} />
     </>
   );
 }

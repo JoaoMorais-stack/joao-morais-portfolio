@@ -9,6 +9,7 @@ import SqueezeGallery from "@/components/work/SqueezeGallery";
 import { About, Contact } from "@/components/site/AboutContact";
 import Security from "@/components/site/Security";
 import ScrollDirector from "@/components/site/ScrollDirector";
+import SiteFooter from "@/components/site/SiteFooter";
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -49,11 +50,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <About t={t} />
         <Contact t={t} />
       </main>
-      <footer className="site-footer">
-        <p>
-          © {new Date().getFullYear()} {t.footer}
-        </p>
-      </footer>
+      <SiteFooter t={t} lang={lang} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ScrollDirector />
     </>
