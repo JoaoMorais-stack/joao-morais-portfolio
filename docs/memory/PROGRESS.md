@@ -126,3 +126,10 @@ cases sanitizados de projetos privados (com autorização), limpeza da documenta
 - Repositório `ebinex-platform` renomeado para `paper-trading-lab` (o GitHub redireciona o endereço antigo); app, README, título e marca ("Paper Lab") trocados; 11/11 testes e CI verdes.
 - Portfólio: case em `/pt|en/cases/paper-trading-lab/`, 301 dos endereços antigos em `public/_redirects`, capturas refeitas com `scripts/capture-projects.mjs paper-trading-lab` + `npm run media`, imagens antigas removidas. 36/36 testes locais.
 - Clone local do app agora em `_audit/paper-trading-lab`.
+
+## 2026-12-09 — Política de privacidade (em produção)
+
+- Rotas `/pt/privacidade/` e `/en/privacidade/`, com o visual das páginas de case. O texto fica em `content/privacy.ts` e descreve o que os apps da MoraisSec fazem hoje (WhatsApp: mensagens apagadas em 30 dias; Instagram: anonimização em 90 dias; Google: só leitura). Ao mudar um conector ou uma retenção, atualizar o texto e a data.
+- `/privacidade` e `/privacy` redirecionam com 301 (`public/_redirects`). Rodapé comum (`components/site/SiteFooter.tsx`) com o link em todas as páginas, exigência da Meta e do Google.
+- Testes: os 36 existentes passaram, mais 4 novos do axe nas páginas novas. Visto em 1440 e em 390 px. Em produção, as rotas respondem 200 (main = 1778f14).
+- A URL está salva no app "MoraisSec Command Center" da Meta (política e exclusão de dados).
